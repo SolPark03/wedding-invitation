@@ -109,13 +109,6 @@ addEventListener('scroll',()=>{
   })(0);
 })();
 
-/* 배경음악 버튼 (bgm.mp3 파일을 같은 폴더에 넣으면 재생) */
-(function(){
-  const b = $('#bgm-btn'); if(!b) return;
-  let a;
-  b.addEventListener('click',()=>{ if(!a){ a = new Audio('bgm.mp3'); a.loop = true; } if(a.paused){ a.play().catch(()=>toast('bgm.mp3 파일을 넣으면 음악이 재생됩니다')); b.classList.add('on'); } else { a.pause(); b.classList.remove('on'); } });
-})();
-
 /* 갤러리 */
 (function(){
   const g = $('#gallery'); if(!g) return;
