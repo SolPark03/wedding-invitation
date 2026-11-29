@@ -1,23 +1,46 @@
 /* 모바일 청첩장 공통 스크립트 (시안 A·B·C 공용)
    - 갤러리 사진은 아래 PHOTOS 배열만 바꾸면 됩니다.
-     예) {src:'gallery/01.jpg'}  (pos·zoom은 썸네일 자르기 위치, 생략 가능)
-   - 지금은 사진이 1장뿐이라 같은 사진을 다른 위치로 잘라 자리만 채워 두었습니다. */
+     src: 크게 보기용 사진, thumb: 목록 썸네일 (pos·zoom은 썸네일 자르기 위치, 생략 가능)
+   - 01 커버, 02 밴드 배경, 03~38 모바일청첩장 폴더 1~36번 순서 */
 const PHOTOS = [
-  {src:'public/images/photo.jpg', pos:'50% 50%'},
-  {src:'public/images/photo.jpg', pos:'68% 61%', zoom:3},
-  {src:'public/images/photo.jpg', pos:'55% 10%', zoom:2.2},
-  {src:'public/images/photo.jpg', pos:'50% 44%', zoom:2.4},
-  {src:'public/images/photo.jpg', pos:'30% 50%', zoom:1.6},
-  {src:'public/images/photo.jpg', pos:'72% 52%', zoom:1.8},
-  {src:'public/images/photo.jpg', pos:'50% 70%', zoom:1.5},
-  {src:'public/images/photo.jpg', pos:'90% 18%', zoom:2.6},
-  {src:'public/images/photo.jpg', pos:'50% 30%', zoom:1.3},
-  {src:'public/images/photo.jpg', pos:'40% 85%', zoom:2},
-  {src:'public/images/photo.jpg', pos:'62% 40%', zoom:2.8},
-  {src:'public/images/photo.jpg', pos:'50% 50%', zoom:1.15},
-  {src:'public/images/photo.jpg', pos:'20% 30%', zoom:2.2},
-  {src:'public/images/photo.jpg', pos:'58% 58%', zoom:2},
-  {src:'public/images/photo.jpg', pos:'50% 0%',  zoom:1.4},
+  {src:'public/images/gallery/full/01.jpg', thumb:'public/images/gallery/thumb/01.jpg'},
+  {src:'public/images/gallery/full/02.jpg', thumb:'public/images/gallery/thumb/02.jpg'},
+  {src:'public/images/gallery/full/03.jpg', thumb:'public/images/gallery/thumb/03.jpg'},
+  {src:'public/images/gallery/full/04.jpg', thumb:'public/images/gallery/thumb/04.jpg'},
+  {src:'public/images/gallery/full/05.jpg', thumb:'public/images/gallery/thumb/05.jpg'},
+  {src:'public/images/gallery/full/06.jpg', thumb:'public/images/gallery/thumb/06.jpg'},
+  {src:'public/images/gallery/full/07.jpg', thumb:'public/images/gallery/thumb/07.jpg'},
+  {src:'public/images/gallery/full/08.jpg', thumb:'public/images/gallery/thumb/08.jpg'},
+  {src:'public/images/gallery/full/09.jpg', thumb:'public/images/gallery/thumb/09.jpg'},
+  {src:'public/images/gallery/full/10.jpg', thumb:'public/images/gallery/thumb/10.jpg'},
+  {src:'public/images/gallery/full/11.jpg', thumb:'public/images/gallery/thumb/11.jpg'},
+  {src:'public/images/gallery/full/12.jpg', thumb:'public/images/gallery/thumb/12.jpg'},
+  {src:'public/images/gallery/full/13.jpg', thumb:'public/images/gallery/thumb/13.jpg'},
+  {src:'public/images/gallery/full/14.jpg', thumb:'public/images/gallery/thumb/14.jpg'},
+  {src:'public/images/gallery/full/15.jpg', thumb:'public/images/gallery/thumb/15.jpg'},
+  {src:'public/images/gallery/full/16.jpg', thumb:'public/images/gallery/thumb/16.jpg'},
+  {src:'public/images/gallery/full/17.jpg', thumb:'public/images/gallery/thumb/17.jpg'},
+  {src:'public/images/gallery/full/18.jpg', thumb:'public/images/gallery/thumb/18.jpg'},
+  {src:'public/images/gallery/full/19.jpg', thumb:'public/images/gallery/thumb/19.jpg'},
+  {src:'public/images/gallery/full/20.jpg', thumb:'public/images/gallery/thumb/20.jpg'},
+  {src:'public/images/gallery/full/21.jpg', thumb:'public/images/gallery/thumb/21.jpg'},
+  {src:'public/images/gallery/full/22.jpg', thumb:'public/images/gallery/thumb/22.jpg'},
+  {src:'public/images/gallery/full/23.jpg', thumb:'public/images/gallery/thumb/23.jpg'},
+  {src:'public/images/gallery/full/24.jpg', thumb:'public/images/gallery/thumb/24.jpg'},
+  {src:'public/images/gallery/full/25.jpg', thumb:'public/images/gallery/thumb/25.jpg'},
+  {src:'public/images/gallery/full/26.jpg', thumb:'public/images/gallery/thumb/26.jpg'},
+  {src:'public/images/gallery/full/27.jpg', thumb:'public/images/gallery/thumb/27.jpg'},
+  {src:'public/images/gallery/full/28.jpg', thumb:'public/images/gallery/thumb/28.jpg'},
+  {src:'public/images/gallery/full/29.jpg', thumb:'public/images/gallery/thumb/29.jpg'},
+  {src:'public/images/gallery/full/30.jpg', thumb:'public/images/gallery/thumb/30.jpg'},
+  {src:'public/images/gallery/full/31.jpg', thumb:'public/images/gallery/thumb/31.jpg'},
+  {src:'public/images/gallery/full/32.jpg', thumb:'public/images/gallery/thumb/32.jpg'},
+  {src:'public/images/gallery/full/33.jpg', thumb:'public/images/gallery/thumb/33.jpg'},
+  {src:'public/images/gallery/full/34.jpg', thumb:'public/images/gallery/thumb/34.jpg'},
+  {src:'public/images/gallery/full/35.jpg', thumb:'public/images/gallery/thumb/35.jpg'},
+  {src:'public/images/gallery/full/36.jpg', thumb:'public/images/gallery/thumb/36.jpg'},
+  {src:'public/images/gallery/full/37.jpg', thumb:'public/images/gallery/thumb/37.jpg'},
+  {src:'public/images/gallery/full/38.jpg', thumb:'public/images/gallery/thumb/38.jpg'}
 ];
 const WEDDING = new Date('2027-04-24T13:10:00+09:00');
 const $ = (s, el=document) => el.querySelector(s);
@@ -113,7 +136,7 @@ addEventListener('scroll',()=>{
 (function(){
   const g = $('#gallery'); if(!g) return;
   const show = +(g.dataset.show||9);
-  const thumb = (p,i)=>`<button class="g-item ${i>=show?'more':''}" data-i="${i}" style="--bg:url('${p.src}');--pos:${p.pos||'50% 50%'};--zoom:${p.zoom||1}"><i></i></button>`;
+  const thumb = (p,i)=>`<button class="g-item ${i>=show?'more':''}" data-i="${i}" style="--bg:url('${p.thumb||p.src}');--pos:${p.pos||'50% 50%'};--zoom:${p.zoom||1}"><i></i></button>`;
   g.innerHTML = PHOTOS.map(thumb).join('');
   const moreBtn = $('#g-more');
   if(moreBtn){
