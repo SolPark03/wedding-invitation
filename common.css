@@ -31,8 +31,8 @@ section{padding:96px 30px;text-align:center;position:relative}
 .grid .h{font-size:12px;opacity:.6;margin-bottom:4px}
 .grid .sun{color:var(--sun,#C0605A)} .grid .sat{color:var(--sat,inherit)}
 .grid .on{position:relative;color:#fff!important;z-index:0;font-weight:600}
-.grid .on::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--accent);left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
-.grid .on::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;animation:ring 2.2s ease-out infinite}
+.grid .on::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--accent);left:50%;top:calc(50% + .21em);transform:translate(-50%,-50%);z-index:-1}
+.grid .on::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);left:50%;top:calc(50% + .21em);transform:translate(-50%,-50%);z-index:-1;animation:ring 2.2s ease-out infinite}
 @keyframes ring{from{opacity:.8;width:34px;height:34px}to{opacity:0;width:60px;height:60px}}
 #dday b{display:inline-block}
 #dday b.flip{animation:flip .5s ease}
