@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css?v=20261129c">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('pageshow',function(){window.scrollTo({top:0,left:0,behavior:'instant'})});</script>
 <style>
   :root{--outer:#E7DED2;--bg:#F8F2EA;--card:#FFFDF9;--ink:#3A2E26;--sub:#8B7664;--accent:#B48A55;--line:#E6D8C6;
         --font:'Noto Serif KR',serif;--display:'Cormorant Garamond',serif;--sun:#B5654F}
@@ -75,6 +76,14 @@
   .info div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
   .info b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:#9A6F3C;font-size:21px;margin-bottom:8px}
   .info p{font-size:15px;line-height:1.85;font-weight:400;color:var(--ink)}
+  .map-rot{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;gap:6px}
+  .map-rot button{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.15);box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:16px;line-height:1;color:#333;display:flex;align-items:center;justify-content:center}
+  .map-rot .n{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:15px;color:var(--accent)}
+  .acc-h{font-size:15px;font-weight:500}
+  .acc-row{padding:16px 0;gap:12px}
+  .acc-row span{font-size:16px;font-weight:500;letter-spacing:.02em;color:var(--ink);line-height:1.5}
+  .acc-row small{font-size:12.5px;font-weight:400;opacity:1;color:var(--sub);letter-spacing:0;margin-bottom:3px}
+  .acc-row .chip{font-size:13px;padding:8px 14px;border-color:var(--accent);color:var(--accent);background:var(--card)}
 
   .cta{background:#EFE4D5}
   .cta .go{margin-top:24px;padding:15px 40px;background:var(--accent);color:#fff;font-size:14px;letter-spacing:.08em}
@@ -141,7 +150,7 @@
     <div class="label" data-r="up">Location</div>
     <div class="title" data-r="up" style="margin-bottom:10px">웨스턴팰리스웨딩</div>
     <p style="font-size:14px;color:var(--sub);line-height:1.8" data-r="up">인천광역시 부평구 부평대로 278번길 16<br>7층 웨스턴홀</p>
-    <div class="map" data-r="zoom"><i class="pin"></i><span>지도를 불러오는 중입니다</span><div id="nmap" style="position:absolute;inset:0;z-index:1"></div></div>
+    <div class="map" data-r="zoom"><i class="pin"></i><span>지도를 불러오는 중입니다</span><div id="nmap" style="position:absolute;inset:0;z-index:1"></div><div class="map-rot"><button type="button" id="rotL" aria-label="지도 왼쪽으로 회전">↺</button><button type="button" id="rotR" aria-label="지도 오른쪽으로 회전">↻</button><button type="button" id="rotN" class="n" aria-label="지도 방향 되돌리기">N</button></div></div>
     <div class="nav" data-r="up">
       <a href="https://map.naver.com/p/search/웨스턴팰리스웨딩" target="_blank">네이버지도</a>
       <a href="https://map.kakao.com/link/search/웨스턴팰리스웨딩" target="_blank">카카오맵</a>
@@ -199,8 +208,8 @@
   </div>
   <script>(()=>{const t=document.querySelectorAll('.ct-tabs button');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.querySelector('.ct-list[data-side="'+x.dataset.ct+'"]').hidden=!on;})));})();</script>
 </div></div>
-<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t"></script>
-<script>(function(){if(!window.naver||!naver.maps)return;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{center:p,zoom:16,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});})();</script>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t&submodules=gl"></script>
+<script>(function(){if(!window.naver||!naver.maps)return;var done=false;function init(){if(done)return;done=true;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{gl:true,disableRotateTilt:false,center:p,zoom:16,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});function rot(d){var r=d===0?0:(((m.getRotation?m.getRotation():0)||0)+d);m.setRotation&&m.setRotation(r)}document.getElementById('rotL').onclick=function(){rot(-30)};document.getElementById('rotR').onclick=function(){rot(30)};document.getElementById('rotN').onclick=function(){rot(0);m.setTilt&&m.setTilt(0)}}naver.maps.onJSContentLoaded=init;setTimeout(init,4000)})();</script>
 <script src="common.js"></script>
 </body>
 </html>
