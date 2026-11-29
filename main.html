@@ -7,7 +7,7 @@
 <title>한기헌 ❤️ 박솔 결혼합니다</title>
 <link rel="icon" type="image/x-icon" href="public/icons/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261129b">
+<link rel="stylesheet" href="common.css?v=20261129c">
 <style>
   :root{--outer:#E7DED2;--bg:#F8F2EA;--card:#FFFDF9;--ink:#3A2E26;--sub:#8B7664;--accent:#B48A55;--line:#E6D8C6;
         --font:'Noto Serif KR',serif;--display:'Cormorant Garamond',serif;--sun:#B5654F}
@@ -137,7 +137,7 @@
     <div class="label" data-r="up">Location</div>
     <div class="title" data-r="up" style="margin-bottom:10px">웨스턴팰리스웨딩</div>
     <p style="font-size:14px;color:var(--sub);line-height:1.8" data-r="up">인천광역시 부평구 부평대로 278번길 16<br>7층 웨스턴홀</p>
-    <div class="map" data-r="zoom"><i class="pin"></i><span>지도 자리 (네이버 지도 연동 시 표시)</span></div>
+    <div class="map" data-r="zoom"><i class="pin"></i><span>지도를 불러오는 중입니다</span><div id="nmap" style="position:absolute;inset:0;z-index:1"></div></div>
     <div class="nav" data-r="up">
       <a href="https://map.naver.com/p/search/웨스턴팰리스웨딩" target="_blank">네이버지도</a>
       <a href="https://map.kakao.com/link/search/웨스턴팰리스웨딩" target="_blank">카카오맵</a>
@@ -195,6 +195,8 @@
   </div>
   <script>(()=>{const t=document.querySelectorAll('.ct-tabs button');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.querySelector('.ct-list[data-side="'+x.dataset.ct+'"]').hidden=!on;})));})();</script>
 </div></div>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t"></script>
+<script>(function(){if(!window.naver||!naver.maps)return;var p=new naver.maps.LatLng(37.518534,126.720383);var m=new naver.maps.Map('nmap',{center:p,zoom:16,draggable:false,pinchZoom:false,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});})();</script>
 <script src="common.js"></script>
 </body>
 </html>
