@@ -52,7 +52,7 @@
 
   /* 사진 띠 */
   .band{height:520px;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .band .bg{position:absolute;inset:-25% 0;background:url(src/images/band-background.jpg) 55% 10%/cover}
+  .band .bg{position:absolute;inset:-25% 0;background:url(src/images/band-background.jpg) 45% 10%/cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(60,30,10,.15) 25%,rgba(60,30,10,.15) 75%,var(--bg))}
   .band p{position:relative;z-index:2;color:#FFF6EA;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;line-height:1.35;text-shadow:0 2px 20px rgba(0,0,0,.3)}
   .band p small{display:block;font-family:'Noto Serif KR',serif;font-style:normal;font-size:13px;margin-top:16px;letter-spacing:.1em;opacity:.9}
@@ -68,10 +68,13 @@
   .gal{padding-left:14px;padding-right:14px}
   .g-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
 
-  .info{display:grid;gap:12px;text-align:left}
-  .info div{background:var(--card);border:1px solid var(--line);padding:22px 22px}
-  .info b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent);font-size:17px;margin-bottom:6px}
-  .info p{font-size:14px;line-height:1.85;font-weight:300}
+  .info-sec{background:#EFE4D5;padding:84px 26px}
+  .info-sec .label{color:#9A6F3C}
+  .info{display:grid;gap:14px;text-align:left}
+  .info div{position:relative;overflow:hidden;background:var(--card);border:1px solid #E3D1B8;border-radius:14px;padding:24px 22px 22px 26px;box-shadow:0 6px 18px rgba(120,85,40,.08)}
+  .info div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .info b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:#9A6F3C;font-size:21px;margin-bottom:8px}
+  .info p{font-size:15px;line-height:1.85;font-weight:400;color:var(--ink)}
 
   .cta{background:#EFE4D5}
   .cta .go{margin-top:24px;padding:15px 40px;background:var(--accent);color:#fff;font-size:14px;letter-spacing:.08em}
@@ -151,7 +154,7 @@
     </div>
   </section>
 
-  <section style="padding-top:20px">
+  <section class="info-sec">
     <div class="label" data-r="up">Information</div>
     <div class="title" data-r="up">안내사항</div>
     <div class="info stagger">
@@ -197,7 +200,7 @@
   <script>(()=>{const t=document.querySelectorAll('.ct-tabs button');t.forEach(b=>b.addEventListener('click',()=>t.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);document.querySelector('.ct-list[data-side="'+x.dataset.ct+'"]').hidden=!on;})));})();</script>
 </div></div>
 <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t"></script>
-<script>(function(){if(!window.naver||!naver.maps)return;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{center:p,zoom:16,draggable:false,pinchZoom:false,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});})();</script>
+<script>(function(){if(!window.naver||!naver.maps)return;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{center:p,zoom:16,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});})();</script>
 <script src="common.js"></script>
 </body>
 </html>
