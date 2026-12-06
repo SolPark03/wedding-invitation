@@ -240,7 +240,7 @@
 </div></div>
 <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t&submodules=gl"></script>
 <script>(function(){if(!window.naver||!naver.maps)return;var done=false;function init(){if(done)return;done=true;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{gl:true,disableRotateTilt:false,center:p,zoom:16,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});function rot(d){var r=d===0?0:(((m.getRotation?m.getRotation():0)||0)+d);m.setRotation&&m.setRotation(r)}document.getElementById('rotL').onclick=function(){rot(-30)};document.getElementById('rotR').onclick=function(){rot(30)};document.getElementById('rotN').onclick=function(){rot(0);m.setTilt&&m.setTilt(0)}}naver.maps.onJSContentLoaded=init;setTimeout(init,4000)})();</script>
-<script src="common.js?v=20261206a"></script>
+<script src="common.js?v=20261206b"></script>
 <script>document.addEventListener('gesturestart',function(e){if(!(e.target.closest&&e.target.closest('#nmap')))e.preventDefault()},{passive:false});</script>
 <script>document.querySelectorAll('[data-open="m-park"]').forEach(function(b){b.addEventListener('click',function(){var x=document.querySelector('#m-park .m-box');if(!x)return;x.scrollTop=0;requestAnimationFrame(function(){x.scrollTop=0});setTimeout(function(){x.scrollTop=0},50)})});</script>
 </body>
