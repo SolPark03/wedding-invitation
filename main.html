@@ -72,6 +72,8 @@
   .g-item:hover i{transform:scale(var(--zoom))}
   html{touch-action:manipulation}
   #lightbox,.g-grid,.hero,.band,.pk-steps img{touch-action:pan-x pan-y}
+  #lightbox,#lightbox *{touch-action:none}
+  .g-item,.lb-slide img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 
   .info-sec{background:#EFE4D5;padding:84px 26px}
   .info-sec .label{color:#9A6F3C}
@@ -240,8 +242,8 @@
 </div></div>
 <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=50z4zi7n4t&submodules=gl"></script>
 <script>(function(){if(!window.naver||!naver.maps)return;var done=false;function init(){if(done)return;done=true;var p=new naver.maps.LatLng(37.515799,126.722491);var m=new naver.maps.Map('nmap',{gl:true,disableRotateTilt:false,center:p,zoom:16,draggable:true,pinchZoom:true,scrollWheel:false,keyboardShortcuts:false,disableDoubleTapZoom:true,disableDoubleClickZoom:true,zoomControl:true,zoomControlOptions:{position:naver.maps.Position.TOP_RIGHT,style:naver.maps.ZoomControlStyle.SMALL}});new naver.maps.Marker({position:p,map:m});function rot(d){var r=d===0?0:(((m.getRotation?m.getRotation():0)||0)+d);m.setRotation&&m.setRotation(r)}document.getElementById('rotL').onclick=function(){rot(-30)};document.getElementById('rotR').onclick=function(){rot(30)};document.getElementById('rotN').onclick=function(){rot(0);m.setTilt&&m.setTilt(0)}}naver.maps.onJSContentLoaded=init;setTimeout(init,4000)})();</script>
-<script src="common.js?v=20261206b"></script>
-<script>document.addEventListener('gesturestart',function(e){if(!(e.target.closest&&e.target.closest('#nmap')))e.preventDefault()},{passive:false});</script>
+<script src="common.js?v=20261206c"></script>
+<script>(function(){function ok(e){return e.target.closest&&e.target.closest('#nmap')}document.addEventListener('gesturestart',function(e){if(!ok(e))e.preventDefault()},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches.length>1&&!ok(e))e.preventDefault()},{passive:false});var last=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-last<350&&!ok(e)&&e.target.closest&&e.target.closest('#lightbox img,.g-item')){e.preventDefault()}last=n},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey&&!ok(e))e.preventDefault()},{passive:false})})();</script>
 <script>document.querySelectorAll('[data-open="m-park"]').forEach(function(b){b.addEventListener('click',function(){var x=document.querySelector('#m-park .m-box');if(!x)return;x.scrollTop=0;requestAnimationFrame(function(){x.scrollTop=0});setTimeout(function(){x.scrollTop=0},50)})});</script>
 </body>
 </html>
