@@ -4,7 +4,7 @@
    - 01 커버, 02 밴드 배경, 03~38 모바일청첩장 폴더 1~36번 순서 */
 const PHOTOS = [
   {src:'public/images/gallery/full/01.jpg', thumb:'public/images/gallery/thumb/01.jpg', pos:'50% 87%'},
-  {src:'public/images/gallery/full/02.jpg', thumb:'public/images/gallery/thumb/02.jpg', pos:'84% 50%'},
+  {src:'public/images/gallery/full/02.jpg', thumb:'public/images/gallery/thumb/02.jpg', pos:'28% 50%'},
   {src:'public/images/gallery/full/03.jpg', thumb:'public/images/gallery/thumb/03.jpg', pos:'50% 79%'},
   {src:'public/images/gallery/full/04.jpg', thumb:'public/images/gallery/thumb/04.jpg', pos:'50% 99%'},
   {src:'public/images/gallery/full/05.jpg', thumb:'public/images/gallery/thumb/05.jpg', pos:'50% 71%'},
